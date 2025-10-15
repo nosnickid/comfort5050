@@ -1,0 +1,16 @@
+[Unit]
+Description=comfort5050 fave key mapping
+After=network.target auditd.service
+
+[Service]
+Type=simple
+TimeoutStopSec=30
+
+Restart=always
+RestartSec=15
+
+WorkingDirectory=/home/steven/projects/nosnickid/comfort5050/
+ExecStart=/home/steven/projects/nosnickid/comfort5050/.venv/bin/python /home/steven/projects/nosnickid/comfort5050/go.py
+
+[Install]
+WantedBy=graphical-session.target
