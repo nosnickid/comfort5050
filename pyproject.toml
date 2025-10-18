@@ -1,0 +1,16 @@
+[project]
+name = "comfort5050"
+authors = [{ name = "Steven Dickinson", email = "github@orangestems.co.uk" }]
+readme = "README.md"
+version = "1.0"
+description = "mapping favourite keys on a comfort 5050 to uinput events"
+dependencies = [
+    "python-uinput",
+    "hid-tools",
+    "libevdev",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff",
+]
