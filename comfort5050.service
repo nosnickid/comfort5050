@@ -10,7 +10,7 @@ Restart=always
 RestartSec=15
 
 WorkingDirectory=/home/steven/projects/nosnickid/comfort5050/
-ExecStart=/home/steven/projects/nosnickid/comfort5050/.venv/bin/python /home/steven/projects/nosnickid/comfort5050/go.py
+ExecStart=/home/steven/projects/nosnickid/comfort5050/.venv/bin/python /home/steven/projects/nosnickid/comfort5050/go.py run
 
 [Install]
 WantedBy=graphical-session.target

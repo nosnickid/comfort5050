@@ -6,6 +6,7 @@ import os
 import logging
 from typing import Dict, List
 
+import click
 from config import load_config, CONFIG_PATH
 
 logging.basicConfig(level=logging.DEBUG)
@@ -30,7 +31,7 @@ def drop_privileges(uid_name='nobody', gid_name='nogroup'):
     os.umask(0o77)
 
 
-def main():
+def _run_mapping():
     # Load configuration
     hid_keys, uinput_keys = load_config(CONFIG_PATH)
 
@@ -79,5 +80,36 @@ def main():
         except KeyboardInterrupt:
             print("Exiting.")
 
+
+@click.group()
+def cli():
+    """Comfort5050 CLI"""
+    pass
+
+
+@cli.command(name="run")
+def run_cmd():
+    _run_mapping()
+
+
+@cli.command()
+def examine():
+    """Read HID bytes one by one and print them out."""
+    if not os.path.exists(HIDRAW_DEVICE):
+        raise FileNotFoundError(f"{HIDRAW_DEVICE} not found. Check your device path!")
+
+    print(f"Examining raw HID stream from {HIDRAW_DEVICE}. Press Ctrl+C to stop.")
+    with open(HIDRAW_DEVICE, "rb") as hid:
+        drop_privileges()
+        try:
+            while True:
+                b = hid.read(1)
+                if not b:
+                    break
+                print(f"{b[0]:02x}")
+        except KeyboardInterrupt:
+            print("Exiting.")
+
+
 if __name__ == "__main__":
-    main()
+    cli()

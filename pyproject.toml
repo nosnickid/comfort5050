@@ -8,7 +8,11 @@ dependencies = [
     "python-uinput",
     "hid-tools",
     "libevdev",
+    "click",
 ]
+
+[project.scripts]
+comfort5050 = "go:cli"
 
 [project.optional-dependencies]
 dev = [
